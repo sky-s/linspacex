@@ -18,10 +18,9 @@ function [y,ind] = linspace3(d1, tar, d2, n)
 %   Given an even split, LINSPACE3 will put the extra element below X2,
 %   e.g. LINSPACE3(0, 2, 4, 4) yields [0 1 2 4].
 %
-%   See also COSSPACE, SINSPACE, LINSPACE, LOGSPACE.
+%   See also linspacen, linspacem, linspaced, linspace.
 
 %   Copyright 2010-2014 Sky Sartorius
-%   www.mathworks.com/matlabcentral/fileexchange/authors/101715
 
 if nargin == 3
     n = 100;

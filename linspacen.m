@@ -19,7 +19,7 @@ function [y,inds] = linspacen(x1, xmids, xN, n)
 %      represented by a single sample and receives no extra interpolated
 %      points.
 %
-%   See also LINSPACE, LINSPACE3
+%   See also linspace, linspace3, linspaced, linspacem.
 
 %   Copyright 2025 Sky Sartorius
 

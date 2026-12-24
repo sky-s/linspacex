@@ -12,10 +12,11 @@ function y = tanspace(d1, d2, n, factor)
 %   TANSPACE(X1, X2, N, BF) uses bunching factor 0 <= BF <= 1 to determine
 %   to what degree vector points should be clustered toward the center.
 %   Default BF = 0.7.
-% 
-%   Author:     Sky Sartorius
 %
-%   See also LINSPACE, LOGSPACE.
+%   See also cosspace, sinspace, linspace, logspace.
+
+% Copyright Sky Sartorius. All rights reserved.
+% Contact: www.mathworks.com/matlabcentral/fileexchange/authors/101715 
 
 if nargin<4
     factor = 0.7;

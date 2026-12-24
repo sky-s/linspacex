@@ -18,16 +18,21 @@ function y = cosspace(d1, d2, n, factor)
 %   dictated by W. W = 0 returns a normal cosine or arccosine spaced
 %   vector. W = 1 is the same as LINSPACE(X1, X2, N). Experiment with W < 0
 %   and W > 1 for different clustering patterns.
-% 
-%   Author:     Sky Sartorius
 %
-%   See also SINSPACE, LINSPACE, LOGSPACE.
+%   See also sinspace, tanspace, linspace, logspace.
+
+%   Copyright 2013 Sky Sartorius
 
 if nargin == 2
     n = 100;
 end
 if nargin < 4
     factor = false;
+end
+
+if abs(n) < 2
+    y = d2;
+    return
 end
 
 if n<0
