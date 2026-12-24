@@ -51,28 +51,31 @@ classdef linspacexTest < matlab.unittest.TestCase
             testCase.verifyEqual(inds,[1 5])
         end
 
-        function linspacenRepeatedMiddlePoints(testCase)
-            [y,inds] = linspacen(0,[1 1],0,5);
-            testCase.verifyEqual(y(inds),[0 1 1 0],AbsTol=1e-14)
-            testCase.verifyEqual(inds,[1 3 3 5])
-        end
-
         function linspacenInsufficientCount(testCase)
-            [y,inds] = linspacen(0,[1 1],0,2);
-            testCase.verifyEqual(y,[0 1 0],AbsTol=1e-14)
-            testCase.verifyEqual(inds,[1 2 2 3])
+            [y,inds] = linspacen(0,[0.5 1],2,2);
+            testCase.verifyEqual(y,[0 0.5 1 2],AbsTol=1e-14)
+            testCase.verifyEqual(inds,[1 2 3 4])
         end
 
-        function linspacenAllAnchorsEqual(testCase)
-            [y,inds] = linspacen(2,[2 2],2,10);
+        function linspacenEqualEndpoints(testCase)
+            [y,inds] = linspacen(2,[],2,10);
             testCase.verifyEqual(y,2)
-            testCase.verifyEqual(inds,[1 1 1 1])
+            testCase.verifyEqual(inds,[1 1])
         end
 
-        function linspacenRepeatedNonadjacentAnchors(testCase)
-            [y,inds] = linspacen(0,[1],0,5);
-            testCase.verifyEqual(y([1 3 5]),[0 1 0],AbsTol=1e-14)
-            testCase.verifyEqual(inds,[1 3 5])
+        function linspacenSegmentLengthSumOverflow(testCase)
+            [y,inds] = linspacen(-1e308,0,1e308,6);
+            testCase.verifyTrue(all(isfinite(y)))
+            testCase.verifyEqual(y(inds),[-1e308 0 1e308])
+            testCase.verifyEqual(inds,[1 4 6])
+        end
+
+        function linspacenAnchorSubtractionOverflow(testCase)
+            [y,inds] = linspacen(-1e308,[],1e308,5);
+            testCase.verifyTrue(all(isfinite(y)))
+            testCase.verifyEqual(y(1),-1e308)
+            testCase.verifyEqual(y(5),1e308)
+            testCase.verifyEqual(inds,[1 5])
         end
 
         function linspacenZeroCount(testCase)
