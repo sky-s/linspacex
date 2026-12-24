@@ -50,6 +50,10 @@ elseif n < nCore
     corePositions = 1:nCore;
 else
     segmentLengths = abs(diff(coreAnchors));
+    if all(isfinite(coreAnchors)) && any(isinf(segmentLengths))
+        anchorScale = max([abs(real(coreAnchors)) abs(imag(coreAnchors))]);
+        segmentLengths = abs(diff(coreAnchors / anchorScale));
+    end
     nSegments = numel(segmentLengths);
     nIntervals = n - 1;
 
