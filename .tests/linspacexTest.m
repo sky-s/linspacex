@@ -20,6 +20,76 @@ classdef linspacexTest < matlab.unittest.TestCase
             testCase.verifySize(linspaced(0,1,0,3),[1 1 0])
         end
 
+        function linspacenDefaultCount(testCase)
+            [y,inds] = linspacen(0,[1 2],3);
+            testCase.verifySize(y,[1 100])
+            testCase.verifyEqual(y([inds(1) inds(end)]),[0 3],AbsTol=1e-14)
+        end
+
+        function linspacenEvenSegments(testCase)
+            [y,inds] = linspacen(0,[1 2],3,7);
+            testCase.verifyEqual(y,linspace(0,3,7),AbsTol=1e-14)
+            testCase.verifyEqual(inds,[1 3 5 7])
+        end
+
+        function linspacenUnequalSegments(testCase)
+            [y,inds] = linspacen(0,[0.001 100],100.001,6);
+            testCase.verifySize(y,[1 6])
+            testCase.verifyEqual(y(inds),[0 0.001 100 100.001],AbsTol=1e-14)
+            testCase.verifyEqual(inds,[1 2 5 6])
+        end
+
+        function linspacenDescending(testCase)
+            [y,inds] = linspacen(3,[2 1],0,7);
+            testCase.verifyEqual(y,linspace(3,0,7),AbsTol=1e-14)
+            testCase.verifyEqual(inds,[1 3 5 7])
+        end
+
+        function linspacenNoMiddlePoints(testCase)
+            [y,inds] = linspacen(0,[],3,5);
+            testCase.verifyEqual(y,linspace(0,3,5),AbsTol=1e-14)
+            testCase.verifyEqual(inds,[1 5])
+        end
+
+        function linspacenRepeatedMiddlePoints(testCase)
+            [y,inds] = linspacen(0,[1 1],0,5);
+            testCase.verifyEqual(y(inds),[0 1 1 0],AbsTol=1e-14)
+            testCase.verifyEqual(inds,[1 3 3 5])
+        end
+
+        function linspacenInsufficientCount(testCase)
+            [y,inds] = linspacen(0,[1 1],0,2);
+            testCase.verifyEqual(y,[0 1 0],AbsTol=1e-14)
+            testCase.verifyEqual(inds,[1 2 2 3])
+        end
+
+        function linspacenAllAnchorsEqual(testCase)
+            [y,inds] = linspacen(2,[2 2],2,10);
+            testCase.verifyEqual(y,2)
+            testCase.verifyEqual(inds,[1 1 1 1])
+        end
+
+        function linspacenRepeatedNonadjacentAnchors(testCase)
+            [y,inds] = linspacen(0,[1],0,5);
+            testCase.verifyEqual(y([1 3 5]),[0 1 0],AbsTol=1e-14)
+            testCase.verifyEqual(inds,[1 3 5])
+        end
+
+        function linspacenZeroCount(testCase)
+            [y,inds] = linspacen(0,[1],2,0);
+            testCase.verifyEmpty(y)
+            testCase.verifyEmpty(inds)
+        end
+
+        function linspacenInvalidCount(testCase)
+            testCase.verifyError(@() linspacen(0,1,2,-1),...
+                "linspacen:nMustBeNonnegativeInteger")
+            testCase.verifyError(@() linspacen(0,1,2,2.5),...
+                "linspacen:nMustBeNonnegativeInteger")
+            testCase.verifyError(@() linspacen(0,1,2,missing),...
+                "linspacen:nMustBeNonnegativeInteger")
+        end
+
         function smallTrigonometricCounts(testCase)
             testCase.verifyEqual(cosspace(0,3,1),3,AbsTol=1e-14)
             testCase.verifyEqual(cosspace(0,3,0,0.5),3,AbsTol=1e-14)
