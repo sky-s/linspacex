@@ -4,7 +4,7 @@ MATLAB functions for generating evenly and unevenly spaced samples.
 
 - `linspaced` uses MATLAB's `linspace` and selects the output dimension.
 - `linspacem` generates samples between array-valued endpoints.
-- `linspacen` includes specified intermediate points. `linspace3` is the special case of a single intermediate point. 
+- `linspace3` generates linearly spaced samples containing a specified intermediate point.
 - `cosspace`, `sinspace`, and `tanspace` generate nonuniform spacing.
 
 The figure compares the sample distributions produced by `cosspace` and

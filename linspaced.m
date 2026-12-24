@@ -10,7 +10,7 @@ function y = linspaced(varargin)
 %   Example: Generate a column vector
 %       y = linspaced(0,1,5,1)
 %
-%   See also linspace, linspacem, linspacen, linspace3.
+%   See also linspace, linspacem, linspace3.
 
 %   Copyright 2025 Sky Sartorius
 
