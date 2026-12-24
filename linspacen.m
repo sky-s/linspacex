@@ -10,6 +10,8 @@ function [y,inds] = linspacen(x1,xmids,xN,n)
 %   [X1,XMIDS(:).',XN] in Y.
 %
 %   If N is smaller than the number of anchors, Y contains all anchors.
+%   X1 and XN must be finite real scalars. If X1 and XN are equal, Y
+%   contains N copies of X1, analogous to LINSPACE.
 %
 %   See also linspace, linspace3, linspaced, linspacem.
 
@@ -27,6 +29,21 @@ if ismissing(n) || ~isreal(n) || ~isfinite(n) || n < 0 || n ~= floor(n)
         "N must be a nonnegative integer.");
 end
 
+if ~isnumeric(x1) || ~isreal(x1) || ~isfinite(x1)
+    error("linspacen:invalidEndpoints", ...
+        "X1 and XN must be finite real scalars.");
+end
+
+if ~isnumeric(xN) || ~isreal(xN) || ~isfinite(xN)
+    error("linspacen:invalidEndpoints", ...
+        "X1 and XN must be finite real scalars.");
+end
+
+if ~isnumeric(xmids) || ~isreal(xmids) || ~all(isfinite(xmids(:)))
+    error("linspacen:invalidIntermediatePoints", ...
+        "XMIDS must contain finite real values.");
+end
+
 anchors = [x1 reshape(xmids,1,[]) xN];
 nAnchors = numel(anchors);
 
@@ -42,8 +59,14 @@ if n == 0
     inds = [];
     return
 elseif x1 == xN
-    y = x1;
-    inds = ones(1,nAnchors);
+    y = linspace(x1,xN,n);
+    if n == 0
+        inds = [];
+    elseif n == 1
+        inds = [1 1];
+    else
+        inds = [1 n];
+    end
     return
 elseif n < nAnchors
     y = anchors;

@@ -59,8 +59,16 @@ classdef linspacexTest < matlab.unittest.TestCase
 
         function linspacenEqualEndpoints(testCase)
             [y,inds] = linspacen(2,[],2,10);
-            testCase.verifyEqual(y,2)
+            testCase.verifyEqual(y,linspace(2,2,10))
+            testCase.verifyEqual(inds,[1 10])
+
+            [y,inds] = linspacen(2,[],2,1);
+            testCase.verifyEqual(y,linspace(2,2,1))
             testCase.verifyEqual(inds,[1 1])
+
+            [y,inds] = linspacen(2,[],2,0);
+            testCase.verifyEmpty(y)
+            testCase.verifyEmpty(inds)
         end
 
         function linspacenSegmentLengthSumOverflow(testCase)
@@ -98,6 +106,15 @@ classdef linspacexTest < matlab.unittest.TestCase
             testCase.verifyError(@() linspacen(0,NaN,3,5),id)
             testCase.verifyError(@() linspacen(0,4,3,0),id)
             testCase.verifyError(@() linspacen(0,[2 1],3,1),id)
+        end
+
+        function linspacenInvalidEndpoints(testCase)
+            id = "linspacen:invalidEndpoints";
+            testCase.verifyError(@() linspacen(NaN,[],1,5),id)
+            testCase.verifyError(@() linspacen(0,[],Inf,5),id)
+            testCase.verifyError(@() linspacen(-Inf,[],1,5),id)
+            testCase.verifyError(@() linspacen("0",[],1,5),id)
+            testCase.verifyError(@() linspacen(0,[],1+1i,5),id)
         end
 
         function linspacenInvalidCount(testCase)
