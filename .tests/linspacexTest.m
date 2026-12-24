@@ -84,6 +84,22 @@ classdef linspacexTest < matlab.unittest.TestCase
             testCase.verifyEmpty(inds)
         end
 
+        function linspacenInvalidIntermediatePoints(testCase)
+            id = "linspacen:invalidIntermediatePoints";
+            testCase.verifyError(@() linspacen(0,[1 1],3,5),id)
+            testCase.verifyError(@() linspacen(0,[1 2 1],3,5),id)
+            testCase.verifyError(@() linspacen(0,[2 1],3,5),id)
+            testCase.verifyError(@() linspacen(3,[1 2],0,5),id)
+            testCase.verifyError(@() linspacen(0,0,3,5),id)
+            testCase.verifyError(@() linspacen(0,3,3,5),id)
+            testCase.verifyError(@() linspacen(0,-1,3,5),id)
+            testCase.verifyError(@() linspacen(3,4,0,5),id)
+            testCase.verifyError(@() linspacen(2,2,2,5),id)
+            testCase.verifyError(@() linspacen(0,NaN,3,5),id)
+            testCase.verifyError(@() linspacen(0,4,3,0),id)
+            testCase.verifyError(@() linspacen(0,[2 1],3,1),id)
+        end
+
         function linspacenInvalidCount(testCase)
             testCase.verifyError(@() linspacen(0,1,2,-1),...
                 "linspacen:nMustBeNonnegativeInteger")

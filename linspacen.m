@@ -30,6 +30,13 @@ end
 anchors = [x1 reshape(xmids,1,[]) xN];
 nAnchors = numel(anchors);
 
+if ~isempty(xmids) && ...
+        ~((x1 < xN && all(anchors(1:end-1) < anchors(2:end))) || ...
+          (x1 > xN && all(anchors(1:end-1) > anchors(2:end))))
+    error("linspacen:invalidIntermediatePoints", ...
+        "XMIDS must be unique, strictly between the endpoints, and ordered from X1 to XN.");
+end
+
 if n == 0
     y = [];
     inds = [];
