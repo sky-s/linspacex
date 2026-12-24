@@ -75,20 +75,7 @@ else
         segment = linspace(coreAnchors(k),coreAnchors(k+1),intervals(k)+1);
         y = [y segment(2:end)];
     end
-end
-
-if numel(y) > 0
-    corePositions = zeros(1,nCore);
-    for k = 1:nCore
-        matches = find(y == coreAnchors(k));
-        occurrence = sum(coreAnchors(1:k) == coreAnchors(k));
-        if ~isempty(matches) && occurrence <= numel(matches)
-            position = matches(occurrence);
-        else
-            [~,position] = min(abs(y-coreAnchors(k)));
-        end
-        corePositions(k) = position;
-    end
+    corePositions = [1, 1 + cumsum(intervals)];
 end
 
 if nargout > 1
