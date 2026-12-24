@@ -56,7 +56,8 @@ else
     intervals = ones(1,nSegments);
     remaining = nIntervals - nSegments;
     if remaining > 0
-        extras = segmentLengths / sum(segmentLengths) * remaining;
+        scaledLengths = segmentLengths / max(segmentLengths);
+        extras = scaledLengths / sum(scaledLengths) * remaining;
         extraIntervals = floor(extras);
         intervals = intervals + extraIntervals;
 
