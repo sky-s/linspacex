@@ -1,5 +1,7 @@
 # linspacex
 
+[![View linspacex on File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://www.mathworks.com/matlabcentral/fileexchange/185620)
+
 MATLAB functions for generating evenly and unevenly spaced samples.
 
 - `linspaced` uses MATLAB's `linspace` and selects the output dimension.
